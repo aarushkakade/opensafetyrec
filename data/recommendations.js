@@ -1,75 +1,72 @@
-window.LEDGER_META = {
-  last_checked: "2026-12-13",
-  checked_sources: "aaib.gov.in, dgca.gov.in circulars index, pib.gov.in"
+/* OpenSafetyRec data. Every row is typed and checked by hand.
+   Use `backticks` for recommendation text so quotes and line breaks are safe. */
+
+// One entry per report. Fill from the report cover.
+window.REPORTS = {
+  "VT-DBL": {
+    title: "VSR Ventures Learjet 45XR, Mumbai",
+    reportType: "Final",
+    eventDate: "2023-09-14",        // YYYY-MM-DD
+    reportDate: "",                 // TODO: date printed on the report
+    pdfUrl: ""                      // TODO: direct PDF link
+  },
+  "VT-ISV / AIC657": {
+    title: "Runway incursion, Mumbai",  // TODO: confirm registrations on cover
+    reportType: "Final",
+    eventDate: "2024-06-08",
+    reportDate: "",
+    pdfUrl: ""
+  },
+  "VT-SSK": {
+    title: "VSR Ventures Learjet, Baramati",
+    reportType: "Preliminary (interim recommendations)",
+    eventDate: "2026-01-28",
+    reportDate: "2026-02-28",       // confirm against the PDF
+    pdfUrl: ""
+  }
 };
 
+/* ROW SCHEMA
+   id         the report's own number, e.g. "VT-DBL 4.1"
+   report     a key from REPORTS above
+   addressee  "DGCA", "AAI", "Operator" ... (spell the same way every time)
+   theme      pick one: Training, Oversight, Aerodrome, Weather, ATC,
+              Procedures, Reporting, Maintenance
+   text       the recommendation
+   textType   "verbatim" or "summary"
+   pdfPage    page number shown by your PDF viewer (number, not text)
+   status     "not checked" | "evidence found" | "none found"
+   evidenceUrl, evidenceNote   needed for "evidence found"
+   checkedWhere, checkedOn     needed for "none found"
+   draft      true = template row; not counted or exported. Delete when real.
+*/
 window.RECOMMENDATIONS = [
   {
-    id: "VT-DBL-R01",
-    report_code: "VT-DBL (Mumbai, 14 Sep 2023)",
-    report_type: "Final Report (Oct 2026)",
-    event_date: "2023-09-14",
-    report_date: "2026-10-17",
-    addressee: "DGCA",
-    theme: "Training & Licensing",
-    text_status: "press_summary",
-    text: "Carry out a one-time check of training records for fixed-wing pilots, with particular focus on non-scheduled operators. [Replace with verbatim PDF text]",
-    source_pdf_label: "AAIB Final Report — VT-DBL",
-    source_pdf_url: "https://aaib.gov.in/",
-    pdf_page: "TBD",
-    followup_status: "none found",
-    followup_evidence: "",
-    followup_checked: "Checked DGCA public circulars list and PIB releases on 2026-12-13; no item-linked closure notice found."
+    draft: true,
+    id: "VT-DBL 0.0", report: "VT-DBL", addressee: "DGCA", theme: "Training",
+    text: `Template row. Paste the recommendation here.`,
+    textType: "verbatim", pdfPage: null,
+    status: "not checked",
+    evidenceUrl: "", evidenceNote: "",
+    checkedWhere: "", checkedOn: ""
   },
   {
-    id: "VT-DBL-R02",
-    report_code: "VT-DBL (Mumbai, 14 Sep 2023)",
-    report_type: "Final Report (Oct 2026)",
-    event_date: "2023-09-14",
-    report_date: "2026-10-17",
-    addressee: "DGCA",
-    theme: "Training & Licensing",
-    text_status: "press_summary",
-    text: "Incorporate stall recovery in landing configuration into pilot simulator training. [Replace with verbatim PDF text]",
-    source_pdf_label: "AAIB Final Report — VT-DBL",
-    source_pdf_url: "https://aaib.gov.in/",
-    pdf_page: "TBD",
-    followup_status: "none found",
-    followup_evidence: "",
-    followup_checked: "Checked DGCA public circulars list and PIB releases on 2026-12-13; no item-linked closure notice found."
+    draft: true,
+    id: "VT-ISV 0.0", report: "VT-ISV / AIC657", addressee: "AAI", theme: "ATC",
+    text: `Template row for a "none found" result.`,
+    textType: "summary", pdfPage: null,
+    status: "none found",
+    evidenceUrl: "", evidenceNote: "",
+    checkedWhere: "Template: list the sites and search terms", checkedOn: "2026-12-13"
   },
   {
-    id: "VT-DBL-R03",
-    report_code: "VT-DBL (Mumbai, 14 Sep 2023)",
-    report_type: "Final Report (Oct 2026)",
-    event_date: "2023-09-14",
-    report_date: "2026-10-17",
-    addressee: "Operator (VSR Ventures)",
-    theme: "SOP & Maintenance",
-    text_status: "press_summary",
-    text: "Improve cockpit crew checklist usage and maintenance record-keeping procedures. [Replace with verbatim PDF text]",
-    source_pdf_label: "AAIB Final Report — VT-DBL",
-    source_pdf_url: "https://aaib.gov.in/",
-    pdf_page: "TBD",
-    followup_status: "none found",
-    followup_evidence: "",
-    followup_checked: "Internal operator actions are not published in a public register; checked operator and press notices on 2026-12-13."
-  },
-  {
-    id: "VT-DBL-R04",
-    report_code: "VT-DBL (Mumbai, 14 Sep 2023)",
-    report_type: "Final Report (Oct 2026)",
-    event_date: "2023-09-14",
-    report_date: "2026-10-17",
-    addressee: "AAI",
-    theme: "ATC & Separation",
-    text_status: "press_summary",
-    text: "Address departure-arrival wake turbulence spacing after VT-DBL crossed the threshold 45 seconds behind a departing Boeing 777 (report noted wake played no part). [Replace with verbatim PDF text]",
-    source_pdf_label: "AAIB Final Report — VT-DBL",
-    source_pdf_url: "https://aaib.gov.in/",
-    pdf_page: "TBD",
-    followup_status: "none found",
-    followup_evidence: "",
-    followup_checked: "Checked AAI/DGCA public circulars on 2026-12-13; no item-linked response located."
+    draft: true,
+    id: "VT-SSK 0.0", report: "VT-SSK", addressee: "DGCA", theme: "Aerodrome",
+    text: `Template row for an "evidence found" result.`,
+    textType: "verbatim", pdfPage: null,
+    status: "evidence found",
+    evidenceUrl: "https://example.com/replace-me",
+    evidenceNote: "Template: what the document shows",
+    checkedWhere: "", checkedOn: ""
   }
 ];

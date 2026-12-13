@@ -1,377 +1,163 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OpenSafetyRec — Public Ledger of AAIB Safety Recommendations</title>
-  <style>
-    :root {
-      --paper: #f3eee3;
-      --paper-alt: #e8e0cf;
-      --ink: #171512;
-      --muted: #585146;
-      --rule: #231f1a;
-      --found: #1e5638;
-      --found-bg: #dcebe2;
-      --none: #8b2e1b;
-      --none-bg: #f1ded8;
-    }
-
-    * { box-sizing: border-box; border-radius: 0; }
-
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: "IBM Plex Mono", "Courier New", ui-monospace, monospace;
-      font-size: 12.5px;
-      line-height: 1.45;
-    }
-
-    .wrap {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 18px 16px 44px;
-    }
-
-    header {
-      border-top: 4px solid var(--rule);
-      border-bottom: 2px solid var(--rule);
-      padding: 12px 0;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
-    }
-
-    .kicker {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--none);
-    }
-
-    h1 {
-      margin: 3px 0 4px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 31px;
-      line-height: 1.05;
-    }
-
-    .lead {
-      margin: 0;
-      max-width: 74ch;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .meta-box {
-      border: 2px solid var(--rule);
-      background: var(--paper-alt);
-      padding: 6px 10px;
-      font-size: 11px;
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-
-    .toolbar {
-      border: 2px solid var(--rule);
-      background: var(--paper-alt);
-      margin-top: 14px;
-      padding: 12px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 10px;
-      align-items: end;
-    }
-
-    label {
-      display: block;
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    select, button {
-      width: 100%;
-      border: 2px solid var(--rule);
-      background: #faf6ee;
-      color: var(--ink);
-      padding: 7px 8px;
-      font-family: inherit;
-      font-size: 12px;
-    }
-
-    button {
-      cursor: pointer;
-      font-weight: 700;
-      text-transform: uppercase;
-      background: var(--ink);
-      color: var(--paper);
-    }
-
-    button:hover {
-      background: var(--none);
-      border-color: var(--none);
-    }
-
-    .summary-line {
-      margin: 12px 0 8px;
-      font-size: 11.5px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .table-wrap {
-      border: 2px solid var(--rule);
-      overflow-x: auto;
-      background: #faf6ee;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-    }
-
-    th, td {
-      border: 1px solid var(--rule);
-      padding: 8px 9px;
-      text-align: left;
-      vertical-align: top;
-    }
-
-    th {
-      background: var(--ink);
-      color: var(--paper);
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .badge {
-      display: inline-block;
-      border: 1px solid var(--rule);
-      padding: 2px 6px;
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-
-    .badge.found { background: var(--found-bg); color: var(--found); border-color: var(--found); }
-    .badge.none { background: var(--none-bg); color: var(--none); border-color: var(--none); }
-
-    .small {
-      display: block;
-      margin-top: 4px;
-      font-size: 10.5px;
-      color: var(--muted);
-    }
-
-    a { color: var(--ink); font-weight: 700; }
-
-    .caveat {
-      margin-top: 16px;
-      border: 2px solid var(--rule);
-      background: var(--paper-alt);
-      padding: 12px 14px;
-      font-size: 12px;
-    }
-
-    .caveat h2 {
-      margin: 0 0 6px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 16px;
-      text-transform: uppercase;
-    }
-
-    .caveat ul {
-      margin: 0;
-      padding-left: 18px;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenSafetyRec: AAIB recommendation ledger</title>
+<style>
+:root{color-scheme:light;--paper:#f3eedd;--ink:#1c1a17;--rule:#5d5646;--red:#8c2318;--green:#1f5132;--band:#e8e1ca}
+*{box-sizing:border-box;border-radius:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
+main{max-width:1280px;margin:auto;padding:24px 16px 48px}
+h1{font-size:2.6rem;line-height:1.1;margin:0 0 8px}
+header{border-bottom:4px double var(--ink);padding-bottom:12px}
+header p{margin:0;max-width:70ch}
+.mono,select,input,button,th,.meta{font-family:"Courier Prime","Courier New",monospace}
+.filters{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0;align-items:end}
+label{display:flex;flex-direction:column;font-size:.85rem;flex:1 1 160px}
+select,input,button{font-size:.95rem;padding:8px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);width:100%}
+button{width:auto;cursor:pointer;border-width:2px;font-weight:bold}
+button:hover{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+#count{border-block:1px solid var(--ink);padding:8px 0;margin:0 0 12px;font-weight:bold}
+.report{border-top:4px double var(--ink);margin-top:36px}
+.report h2{font-size:1.6rem;margin:12px 0 2px}
+.lag{margin:0 0 10px;max-width:75ch}
+.lag b{color:var(--red)}
+.entry{display:grid;grid-template-columns:130px minmax(0,1fr) 270px;border-top:1px solid var(--rule)}
+.entry>div{padding:14px 12px;overflow-wrap:anywhere}
+.no{border-right:4px double var(--red);font-weight:bold}
+.text{white-space:pre-line;font-size:1.08rem;max-width:68ch}
+.side{border-left:1px solid var(--rule)}
+.meta{font-size:.8rem;display:block;margin-top:6px}
+a{color:var(--ink)}
+.stamp{display:inline-block;border:2px solid;padding:1px 6px;font-weight:bold;font-size:.8rem;margin-top:6px}
+.found{color:var(--green)}.none{color:var(--red)}.unchecked{color:var(--rule);border-style:dashed}
+.draft{background:var(--band)}
+.limits{border:2px solid var(--ink);padding:16px 20px;margin-top:32px}
+.limits h2{margin:0 0 8px;font-size:1.4rem}
+.limits li{margin-bottom:6px;max-width:80ch}
+#error{color:var(--red);font-weight:bold}
+@media(max-width:760px){
+ .entry{grid-template-columns:1fr;border:2px solid var(--ink);margin-bottom:14px}
+ .no{border-right:0;border-bottom:4px double var(--red)}
+ .side{border-left:0;border-top:1px solid var(--rule)}
+}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div>
-        <div class="kicker">Blind Spot 2026 // Key Phrase: "After the headlines."</div>
-        <h1>OpenSafetyRec</h1>
-        <p class="lead">
-          After a crash leaves the news, official safety fixes can arrive years later inside separate PDFs.
-          This ledger records what AAIB asked, who must act, source PDF and page, and what public evidence of follow-up was found.
-        </p>
-      </div>
-      <div class="meta-box" id="checkedStamp">Last Checked: —</div>
-    </header>
+<main>
+<header>
+<h1>OpenSafetyRec</h1>
+<p>What India's air accident investigators asked for, who has to act, and what public follow-up I could find.</p>
+</header>
 
-    <section class="toolbar" aria-label="Ledger filters">
-      <div>
-        <label for="fAddressee">Addressee</label>
-        <select id="fAddressee"><option value="">All addressees</option></select>
-      </div>
-      <div>
-        <label for="fTheme">Theme</label>
-        <select id="fTheme"><option value="">All themes</option></select>
-      </div>
-      <div>
-        <label for="fStatus">Public Follow-Up</label>
-        <select id="fStatus">
-          <option value="">All statuses</option>
-          <option value="evidence found">evidence found</option>
-          <option value="none found">none found</option>
-        </select>
-      </div>
-      <div>
-        <label for="btnCsv">Export Filtered Ledger</label>
-        <button id="btnCsv" type="button">Download CSV</button>
-      </div>
-    </section>
+<div class="filters">
+<label>Addressee<select id="addressee"></select></label>
+<label>Theme<select id="theme"></select></label>
+<label>Report<select id="report"></select></label>
+<label>Follow-up status<select id="status"></select></label>
+<label>Search<input id="q" type="search" placeholder="e.g. simulator"></label>
+<button id="csv" type="button">Export filtered CSV</button>
+</div>
+<p id="count" class="mono" aria-live="polite"></p>
+<p id="error" role="alert"></p>
 
-    <div class="summary-line">
-      <span id="countText">0 rows shown</span>
-      <span>Statuses report public search findings only, not internal closure status.</span>
-    </div>
+<div id="rows"></div>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>ID / Report</th>
-            <th>Addressee / Theme</th>
-            <th>Recommendation Text</th>
-            <th>Dates &amp; Source</th>
-            <th>Public Follow-Up Status</th>
-          </tr>
-        </thead>
-        <tbody id="ledgerBody"></tbody>
-      </table>
-    </div>
+<section class="limits">
+<h2>What this ledger can't tell you</h2>
+<ul>
+<li><b>"None found" means I located no public record linked to that item</b> in the places listed, on the date shown. It does not mean the recommendation is unclosed, rejected or ignored. Action may have been taken internally or published somewhere I did not look.</li>
+<li>"Evidence found" means a public document relates to the item. It does not certify that the action is complete or effective.</li>
+<li>"Not checked" means I have not finished searching for follow-up.</li>
+<li>Listing earlier VSR Ventures recommendations alongside Baramati does <b>not</b> claim that earlier action would have prevented the later accident. The final report on the 2023 Mumbai accident was published in October 2026, after the January 2026 Baramati accident.</li>
+<li>Preliminary-report recommendations are interim. The final report may change or add to them.</li>
+<li>Rows are chosen, typed and checked by hand from a few reports. This is not every AAIB recommendation. There is no automated PDF parsing, scoring, charting or LLM matching.</li>
+<li>Summaries are my wording. Check the source page before quoting any row.</li>
+</ul>
+</section>
+</main>
 
-    <section class="caveat">
-      <h2>What this ledger can't tell you</h2>
-      <ul>
-        <li><strong>"None found" does not mean unclosed or ignored.</strong> Regulators and operators routinely correspond internally without publishing per-recommendation closure notices.</li>
-        <li><strong>No causal claims across accidents.</strong> Listing earlier VSR Ventures recommendations alongside the January 2026 Baramati preliminary report does not establish that earlier actions would have prevented a later accident.</li>
-        <li><strong>Manual scope.</strong> Rows are curated directly from official PDFs (no automated PDF scraping or LLM extraction); verify exact wording against the linked source page.</li>
-      </ul>
-    </section>
-  </div>
+<script src="data/recommendations.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+if(!window.RECOMMENDATIONS||!window.REPORTS){
+  $("error").textContent="Data did not load. Check data/recommendations.js for a missing comma, bracket or backtick (browser console shows the line).";
+  return;
+}
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const url=v=>/^https?:\/\//i.test(v||"")?v:"";
 
-  <script src="data/recommendations.js"></script>
-  <script>
-    const rows = Array.isArray(window.RECOMMENDATIONS) ? window.RECOMMENDATIONS : [];
-    const meta = window.LEDGER_META || {};
-    document.getElementById("checkedStamp").textContent = `Last Checked: ${meta.last_checked || "—"}`;
+// A claim without its proof is shown as "not checked".
+function statusOf(r){
+  if(r.status==="evidence found"&&url(r.evidenceUrl))return "evidence found";
+  if(r.status==="none found"&&r.checkedWhere&&r.checkedOn)return "none found";
+  return "not checked";
+}
+const data=window.RECOMMENDATIONS.map(r=>{
+  const rep=window.REPORTS[r.report]||{};
+  const page=Number(r.pdfPage)||"";
+  return {...r,rep,page,state:statusOf(r),source:url(rep.pdfUrl)};
+});
 
-    function fillSelect(id, values) {
-      const el = document.getElementById(id);
-      [...new Set(values)].sort().forEach((v) => {
-        const opt = document.createElement("option");
-        opt.value = v;
-        opt.textContent = v;
-        el.appendChild(opt);
-      });
-    }
+const selects={addressee:"addressee",theme:"theme",report:"report",status:"state"};
+for(const [id,key] of Object.entries(selects)){
+  const values=id==="status"?["evidence found","none found","not checked"]:[...new Set(data.map(r=>r[key]).filter(Boolean))].sort();
+  $(id).innerHTML='<option value="">All</option>'+values.map(v=>`<option>${esc(v)}</option>`).join("");
+}
 
-    fillSelect("fAddressee", rows.map((r) => r.addressee));
-    fillSelect("fTheme", rows.map((r) => r.theme));
-
-    function esc(s) {
-      return String(s ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function filteredRows() {
-      const a = document.getElementById("fAddressee").value;
-      const t = document.getElementById("fTheme").value;
-      const s = document.getElementById("fStatus").value;
-      return rows.filter((r) =>
-        (!a || r.addressee === a) &&
-        (!t || r.theme === t) &&
-        (!s || r.followup_status === s)
-      );
-    }
-
-    function render() {
-      const list = filteredRows();
-      const foundCount = list.filter((r) => r.followup_status === "evidence found").length;
-      document.getElementById("countText").textContent =
-        `${list.length} of ${rows.length} rows shown | evidence found: ${foundCount} | none found: ${list.length - foundCount}`;
-
-      const body = document.getElementById("ledgerBody");
-      if (!list.length) {
-        body.innerHTML = `<tr><td colspan="5">No rows match the active filters.</td></tr>`;
-        return;
-      }
-
-      body.innerHTML = list.map((r) => {
-        const isFound = r.followup_status === "evidence found";
-        const followupHtml = isFound && r.followup_evidence
-          ? `<span class="badge found">evidence found</span><span class="small"><a href="${esc(r.followup_evidence)}" target="_blank" rel="noopener">View public record</a> — ${esc(r.followup_checked)}</span>`
-          : `<span class="badge none">none found</span><span class="small">${esc(r.followup_checked)}</span>`;
-
-        return `
-          <tr>
-            <td>
-              <strong>${esc(r.id)}</strong>
-              <span class="small">${esc(r.report_code)}</span>
-              <span class="small">${esc(r.report_type)}</span>
-            </td>
-            <td>
-              <strong>${esc(r.addressee)}</strong>
-              <span class="small">${esc(r.theme)}</span>
-            </td>
-            <td>
-              ${esc(r.text)}
-              <span class="small">Wording: ${esc(r.text_status)}</span>
-            </td>
-            <td>
-              Event: ${esc(r.event_date)}<br />
-              Report: ${esc(r.report_date)}
-              <span class="small"><a href="${esc(r.source_pdf_url)}" target="_blank" rel="noopener">${esc(r.source_pdf_label)}</a> (p. ${esc(r.pdf_page)})</span>
-            </td>
-            <td>${followupHtml}</td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    function downloadCsv() {
-      const cols = [
-        "id", "report_code", "report_type", "event_date", "report_date",
-        "addressee", "theme", "text_status", "text",
-        "source_pdf_label", "source_pdf_url", "pdf_page",
-        "followup_status", "followup_evidence", "followup_checked"
-      ];
-      const csvCell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-      const lines = [
-        cols.join(","),
-        ...filteredRows().map((r) => cols.map((c) => csvCell(r[c])).join(","))
-      ];
-      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "opensafetyrec-ledger.csv";
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    ["fAddressee", "fTheme", "fStatus"].forEach((id) =>
-      document.getElementById(id).addEventListener("change", render)
-    );
-    document.getElementById("btnCsv").addEventListener("click", downloadCsv);
-    render();
-  </script>
+let shown=[];
+function render(){
+  const q=$("q").value.trim().toLowerCase();
+  shown=data.filter(r=>
+    Object.entries(selects).every(([id,key])=>!$(id).value||r[key]===$(id).value)&&
+    (!q||[r.id,r.report,r.rep.title,r.addressee,r.theme,r.text,r.evidenceNote].join(" ").toLowerCase().includes(q)));
+  const groups=[...new Set(shown.map(r=>r.report))];
+  $("rows").innerHTML=groups.map(g=>section(g,shown.filter(r=>r.report===g))).join("")||"<p>No entries match. Clear a filter or the search box.</p>";
+  const real=shown.filter(r=>!r.draft), n=s=>real.filter(r=>r.state===s).length, d=shown.length-real.length;
+  $("count").textContent=`Rows shown: ${real.length} | Evidence found: ${n("evidence found")} | None found: ${n("none found")} | Not checked: ${n("not checked")}`+(d?` | Template rows (not counted): ${d}`:"");
+}
+function follow(r){
+  if(r.state==="evidence found")return `<span class="stamp found">evidence found</span><span class="meta"><a href="${esc(r.evidenceUrl)}" target="_blank" rel="noopener">${esc(r.evidenceNote||"Open document")}</a></span>`;
+  if(r.state==="none found")return `<span class="stamp none">none found</span><span class="meta">Checked ${esc(r.checkedOn)}: ${esc(r.checkedWhere)}</span>`;
+  return '<span class="stamp unchecked">not checked</span>';
+}
+function day(v){
+  const d=new Date(v+"T00:00:00Z");
+  return v&&!isNaN(d)?d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}):"not entered";
+}
+function lag(rep){
+  const n=Math.round((new Date(rep.reportDate)-new Date(rep.eventDate))/864e5);
+  return n>0?` <b>${n.toLocaleString("en-IN")} days later.</b>`:"";
+}
+function section(code,list){
+  const rep=list[0].rep;
+  return `<section class="report"><h2>${esc(rep.title||code)}</h2>
+<p class="lag">${esc(code)}. Occurred ${day(rep.eventDate)}. ${esc(rep.reportType||"")} report dated ${day(rep.reportDate)}.${lag(rep)}</p>
+${list.map(row).join("")}</section>`;
+}
+function row(r){
+  const link=r.source?`<a href="${esc(r.source+(r.page?"#page="+r.page:""))}" target="_blank" rel="noopener">Source PDF, page ${r.page||"not entered"}</a>`:`PDF link missing, page ${r.page||"not entered"}`;
+  return `<article class="entry${r.draft?" draft":""}">
+<div class="no mono">${esc(r.id)}${r.draft?'<br><span class="stamp none">template</span>':""}</div>
+<div><div class="text">${esc(r.text)}</div><span class="meta">${r.textType==="verbatim"?"Verbatim":"Summary"}. ${link}</span></div>
+<div class="side mono">To: <b>${esc(r.addressee)}</b><span class="meta">Theme: ${esc(r.theme)}</span>${follow(r)}</div></article>`;
+}
+// Quote every cell and defuse spreadsheet formulas.
+const cell=v=>{let s=String(v??"");if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+$("csv").onclick=()=>{
+  const head=["id","report","report_type","addressee","theme","text","text_type","event_date","report_date","pdf_url","pdf_page","status","evidence_url","evidence_note","checked_where","checked_on"];
+  const lines=shown.filter(r=>!r.draft).map(r=>[r.id,r.report,r.rep.reportType,r.addressee,r.theme,r.text,r.textType,r.rep.eventDate,r.rep.reportDate,r.source,r.page,r.state,r.evidenceUrl,r.evidenceNote,r.checkedWhere,r.checkedOn]);
+  const blob=new Blob(["\ufeff"+[head,...lines].map(l=>l.map(cell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="opensafetyrec.csv";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+[...Object.keys(selects),"q"].forEach(id=>$(id).addEventListener("input",render));
+render();
+})();
+</script>
 </body>
 </html>
