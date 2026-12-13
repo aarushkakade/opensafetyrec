@@ -1,7 +1,7 @@
 # OpenSafetyRec
 
-**Live ledger:** https://aarushkakade.github.io/opensafetyrec/  
-**Repository:** https://github.com/aarushkakade/opensafetyrec
+**Live ledger:** https://aarushkakade.github.io/opensafetyrec/ ·
+**Interactive 3-slide brief:** https://aarushkakade.github.io/opensafetyrec/slides.html
 
 ## After the headlines.
 
