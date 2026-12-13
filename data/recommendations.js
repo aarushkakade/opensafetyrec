@@ -1,24 +1,25 @@
-/* OpenSafetyRec data. Every row is checked against the official AAIB PDFs.
+/* OpenSafetyRec data. Recommendations extracted and summarized from AAIB PDFs
+   with AI assistance and spot-checked against the source documents.
    Use `backticks` for recommendation text so quotes and line breaks are safe. */
 
-// One entry per report. Filled from the report covers and sign-off pages.
+// One entry per report.
 window.REPORTS = {
   "VT-DBL": {
     title: "VSR Ventures Learjet 45XR, Mumbai",
     reportType: "Final",
     eventDate: "2023-09-14",
-    reportDate: "",                 // Not printed inside the PDF; add AAIB publish date if verified
-    pdfUrl: ""                      // Paste direct aaib.gov.in PDF link if available
+    reportDate: "2026-10-16",   // publication date
+    pdfUrl: "https://www.aaib.gov.in/Reports/2026/Accident/Final%20Investigation%20Report%20VTDBL.pdf"
   },
   "VT-ITD / VT-ISV": {
     title: "IndiGo A320 Airprox (IGO455 & IGO246), Bengaluru",
     reportType: "Final",
     eventDate: "2022-01-07",
-    reportDate: "2022-02-17",
-    pdfUrl: ""                      // Paste direct aaib.gov.in PDF link if available
+    reportDate: "2022-02-17",   // date printed on sign-off page
+    pdfUrl: "https://www.aaib.gov.in/Reports/2022/SeriousIncident/Serious%20Incident%20of%20Airprox%20between%20two%20A320%20aircraft%20VT-ITD%20(IGO455)%20and%20VT-ISV%20(IGO246).pdf"
   },
   "VT-SSK": {
-    title: "VSR Ventures Learjet 45XR, Baramati",
+    title: "VSR Ventures Learjet 45XR, Baramati (newspaper-hosted PDF copy)",
     reportType: "Preliminary (interim recommendations)",
     eventDate: "2026-01-28",
     reportDate: "2026-02-28",
@@ -32,59 +33,59 @@ window.RECOMMENDATIONS = [
   // =========================================================================
   {
     id: "VT-DBL 4.1", report: "VT-DBL", addressee: "DGCA", theme: "Training",
-    text: `DGCA may re-look into the training requirements for re-current training as per the Performa for IR/PPC/skill check and consider amending the item 3.8.1 to include stall recovery in landing configuration also i.e. the pilots during each simulator training shall undergo training exercise of "recovery from a full stall, or after activation of the stall warning device in climb, cruise, approach and landing configurations."`,
-    textType: "verbatim", pdfPage: 45,
+    text: `Review recurrent IR/PPC skill-check requirements and consider amending item 3.8.1 so pilots practice recovery from a full stall or stall-warning activation in landing configuration as well as climb, cruise, and approach during every simulator session.`,
+    textType: "summary", pdfPage: 45,
     status: "none found",
     evidenceUrl: "", evidenceNote: "",
-    checkedWhere: "Web search across dgca.gov.in, pib.gov.in, and aviation news for VT-DBL item 3.8.1 / stall recovery amendment",
+    checkedWhere: "Web search across dgca.gov.in, pib.gov.in, and aviation news for VT-DBL item 3.8.1 / stall recovery amendment. Report published 16 Oct 2026. DGCA's Feb 2026 measures for non-scheduled operators predate it and are not counted as follow-up to this item.",
     checkedOn: "2026-12-13"
   },
   {
     id: "VT-DBL 4.2", report: "VT-DBL", addressee: "DGCA", theme: "Oversight",
-    text: `DGCA may carry out one time check of all the training records of fixed wing pilots specially for Non-Scheduled/General Aviation organizations to verify whether all mandatory exercises are carried out during each simulator training.`,
-    textType: "verbatim", pdfPage: 45,
+    text: `Conduct a one-time review of fixed-wing pilot training records—especially at non-scheduled and general aviation operators—to confirm every mandatory simulator exercise is completed.`,
+    textType: "summary", pdfPage: 45,
     status: "none found",
     evidenceUrl: "", evidenceNote: "",
-    checkedWhere: "Web search across dgca.gov.in, pib.gov.in, and aviation news for VT-DBL NSOP pilot training record check",
+    checkedWhere: "Web search across dgca.gov.in, pib.gov.in, and aviation news for VT-DBL NSOP pilot training record check. Report published 16 Oct 2026. DGCA's Feb 2026 measures for non-scheduled operators predate it and are not counted as follow-up to this item.",
     checkedOn: "2026-12-13"
   },
   {
     id: "VT-DBL 4.3", report: "VT-DBL", addressee: "DGCA", theme: "Training",
-    text: `DGCA may issue specific directions as deemed fit to all Non-Scheduled/General Aviation operators to develop specific methodologies to ensure that the pilots undergo all the mandatory training including critical emergencies as per laid down regulatory requirements. Further, these methodologies should also include verification of the training records of the pilots from time to time to ensure there are no discrepancies in the trainings undergone by the pilots.`,
-    textType: "verbatim", pdfPage: 45,
+    text: `Direct non-scheduled and general aviation operators to put structured processes in place ensuring pilots complete all required emergency training and that training records are periodically verified for discrepancies.`,
+    textType: "summary", pdfPage: 45,
     status: "not checked",
     evidenceUrl: "", evidenceNote: "",
     checkedWhere: "", checkedOn: ""
   },
   {
     id: "VT-DBL 4.4", report: "VT-DBL", addressee: "DGCA", theme: "Procedures",
-    text: `DGCA may issue specific direction to all NSOP/General Aviation (GA) operators to strictly adhere to the laid down procedures wherein the pilots are sensitized to carry out a go-around during any time of the approach if it is not stabilized.`,
-    textType: "verbatim", pdfPage: 45,
+    text: `Direct NSOP and general aviation operators to enforce existing stabilized-approach procedures and reinforce that pilots must execute a go-around whenever an approach is unstable.`,
+    textType: "summary", pdfPage: 45,
     status: "none found",
     evidenceUrl: "", evidenceNote: "",
-    checkedWhere: "Web search across dgca.gov.in, pib.gov.in, and aviation news for VT-DBL NSOP stabilized approach directive",
+    checkedWhere: "Web search across dgca.gov.in, pib.gov.in, and aviation news for VT-DBL NSOP stabilized approach directive. Report published 16 Oct 2026. DGCA's Feb 2026 measures for non-scheduled operators predate it and are not counted as follow-up to this item.",
     checkedOn: "2026-12-13"
   },
   {
     id: "VT-DBL 4.5", report: "VT-DBL", addressee: "DGCA", theme: "Oversight",
-    text: `DGCA may issue specific directions to all NSOP/GA operators to ensure that the internal audits are carried out in true letter and spirit. The effectiveness of the internal audits may be checked during the audits/surveillance of these organisations.`,
-    textType: "verbatim", pdfPage: 45,
+    text: `Direct NSOP and general aviation operators to conduct substantive internal audits and check the effectiveness of those internal audits during regulatory surveillance.`,
+    textType: "summary", pdfPage: 45,
     status: "not checked",
     evidenceUrl: "", evidenceNote: "",
     checkedWhere: "", checkedOn: ""
   },
   {
     id: "VT-DBL 4.6", report: "VT-DBL", addressee: "DGCA", theme: "Training",
-    text: `DGCA may issue specific direction to all NSOP/GA Operators to enhance crew resource management training and emphasising the requirement of flight crew assertiveness of callout(s) to be made by the pilot monitoring, when there is any deviation from the flight parameters particularly during critical phases of flight.`,
-    textType: "verbatim", pdfPage: 45,
+    text: `Direct NSOP and general aviation operators to strengthen CRM training, emphasizing assertive flight-parameter deviation callouts by the pilot monitoring during critical flight phases.`,
+    textType: "summary", pdfPage: 45,
     status: "not checked",
     evidenceUrl: "", evidenceNote: "",
     checkedWhere: "", checkedOn: ""
   },
   {
     id: "VT-DBL 4.7", report: "VT-DBL", addressee: "VSR Ventures", theme: "Procedures",
-    text: `M/s VSR Ventures may sensitize their pilots to ensure that cockpit crew carry out proper challenge-and-response checklists by verifying the settings and ensuring all systems are properly configured for safe operations as per the SOP.`,
-    textType: "verbatim", pdfPage: 45,
+    text: `Reinforce to VSR Ventures flight crews that challenge-and-response checklists must be properly carried out by verifying aircraft settings and system configurations per SOP.`,
+    textType: "summary", pdfPage: 45,
     status: "none found",
     evidenceUrl: "", evidenceNote: "",
     checkedWhere: "Web search for public VSR Ventures checklist compliance notice linked to VT-DBL",
@@ -92,24 +93,24 @@ window.RECOMMENDATIONS = [
   },
   {
     id: "VT-DBL 4.8", report: "VT-DBL", addressee: "VSR Ventures", theme: "Maintenance",
-    text: `M/s VSR Ventures may sensitize their maintenance/engineering personnel to maintain the aircraft documents such as technical log books, airframe log-books as per the laid down procedures in order to ensure that all entries are recorded without fail.`,
-    textType: "verbatim", pdfPage: 46,
+    text: `Reinforce to VSR Ventures engineering and maintenance staff that technical and airframe logbooks must be maintained per procedure with all required entries recorded.`,
+    textType: "summary", pdfPage: 46,
     status: "not checked",
     evidenceUrl: "", evidenceNote: "",
     checkedWhere: "", checkedOn: ""
   },
   {
     id: "VT-DBL 4.9", report: "VT-DBL", addressee: "AAI", theme: "ATC",
-    text: `AAI may sensitize their controllers to maintain the required separation between the aircraft to mitigate wake turbulence as per the laid down procedures in MATS-I.`,
-    textType: "verbatim", pdfPage: 46,
+    text: `Remind air traffic controllers to maintain prescribed wake-turbulence separation between aircraft in accordance with MATS-I procedures.`,
+    textType: "summary", pdfPage: 46,
     status: "not checked",
     evidenceUrl: "", evidenceNote: "",
     checkedWhere: "", checkedOn: ""
   },
   {
     id: "VT-DBL 4.10", report: "VT-DBL", addressee: "DGCA", theme: "Oversight",
-    text: `DGCA may verify the manuals submitted by the operators to ensure that these are in line with the existing regulations.`,
-    textType: "verbatim", pdfPage: 46,
+    text: `Verify operator-submitted manuals to confirm they align with current regulatory requirements.`,
+    textType: "summary", pdfPage: 46,
     status: "not checked",
     evidenceUrl: "", evidenceNote: "",
     checkedWhere: "", checkedOn: ""
@@ -120,16 +121,16 @@ window.RECOMMENDATIONS = [
   // =========================================================================
   {
     id: "BLR-2022 4.1.1", report: "VT-ITD / VT-ISV", addressee: "AAI", theme: "ATC",
-    text: `It is recommended that AAI should take appropriate action to ensure availability of adequate number of air traffic controllers for the type of operation involved at various ATS stations.`,
-    textType: "verbatim", pdfPage: 39,
+    text: `Ensure adequate air traffic controller staffing at ATS units for the types of operations conducted.`,
+    textType: "summary", pdfPage: 39,
     status: "not checked",
     evidenceUrl: "", evidenceNote: "",
     checkedWhere: "", checkedOn: ""
   },
   {
     id: "BLR-2022 4.1.2", report: "VT-ITD / VT-ISV", addressee: "AAI", theme: "ATC",
-    text: `It is recommended that AAI should review the design of SIDs for different runways at KIA Bengaluru and design SIDs which may be suitable for independent instrument departures on parallel instrument runways.`,
-    textType: "verbatim", pdfPage: 39,
+    text: `Review and redesign Standard Instrument Departures (SIDs) at Kempegowda International Airport, Bengaluru so they support independent instrument departures on parallel runways.`,
+    textType: "summary", pdfPage: 39,
     status: "none found",
     evidenceUrl: "", evidenceNote: "",
     checkedWhere: "Web search across dgca.gov.in, pib.gov.in, and aviation news for KIA Bengaluru parallel-runway SID redesign linked to 2022 Airprox",
@@ -137,8 +138,8 @@ window.RECOMMENDATIONS = [
   },
   {
     id: "BLR-2022 4.1.3", report: "VT-ITD / VT-ISV", addressee: "AAI", theme: "ATC",
-    text: `It is recommended that AAI should review the airspace in which STCA have been inhibited and take appropriate action.`,
-    textType: "verbatim", pdfPage: 39,
+    text: `Review airspace volumes where Short Term Conflict Alert (STCA) has been inhibited and take corrective action.`,
+    textType: "summary", pdfPage: 39,
     status: "none found",
     evidenceUrl: "", evidenceNote: "",
     checkedWhere: "Web search across dgca.gov.in, pib.gov.in, and aviation news for Bengaluru STCA inhibited zone review",
@@ -146,40 +147,40 @@ window.RECOMMENDATIONS = [
   },
   {
     id: "BLR-2022 4.1.4", report: "VT-ITD / VT-ISV", addressee: "AAI", theme: "Procedures",
-    text: `It is recommended that AAI should review the coordination procedures between aerodrome controllers/ground controllers/ approach controllers for safe and efficient management of segregated operations on parallel runways and prepare a comprehensive coordination procedure without any ambiguity.`,
-    textType: "verbatim", pdfPage: 39,
+    text: `Review tower, ground, and approach controller coordination procedures for segregated parallel-runway operations and establish an unambiguous comprehensive procedure.`,
+    textType: "summary", pdfPage: 39,
     status: "not checked",
     evidenceUrl: "", evidenceNote: "",
     checkedWhere: "", checkedOn: ""
   },
   {
     id: "BLR-2022 4.1.5", report: "VT-ITD / VT-ISV", addressee: "AAI", theme: "Procedures",
-    text: `It is recommended that AAI should prepare checklists when there is change from one mode of operations to other mode of operations. In order to safeguard against any possibility of human error while using manual checklist, AAI should explore a feasibility of technical solution in which alerts are generated to aerodrome controllers (TWR-1 and TWR-2) when an aircraft taking-off from or landing on a runway which is not permitted in a particular mode of operations and implement such technological solutions if feasible.`,
-    textType: "verbatim", pdfPage: 39,
+    text: `Create checklists for operating-mode transitions and evaluate automated alerts for TWR-1 and TWR-2 controllers if an aircraft uses a runway not permitted under the active mode.`,
+    textType: "summary", pdfPage: 39,
     status: "not checked",
     evidenceUrl: "", evidenceNote: "",
     checkedWhere: "", checkedOn: ""
   },
   {
     id: "BLR-2022 4.1.6", report: "VT-ITD / VT-ISV", addressee: "AAI", theme: "Training",
-    text: `It is recommended that AAI should take appropriate action to train the air traffic controllers in Team Resource Management (TRM).`,
-    textType: "verbatim", pdfPage: 39,
+    text: `Provide Team Resource Management (TRM) training for air traffic controllers.`,
+    textType: "summary", pdfPage: 39,
     status: "not checked",
     evidenceUrl: "", evidenceNote: "",
     checkedWhere: "", checkedOn: ""
   },
   {
     id: "BLR-2022 4.1.7", report: "VT-ITD / VT-ISV", addressee: "AAI", theme: "Procedures",
-    text: `It is recommended that AAI should review the hand-over watch (HOW) /take-over watch (TOW) and on-watch/off-watch procedures during transition from one mode of operations to other mode of operations, runway changes and also during the period when some unusual event or incident is taking place.`,
-    textType: "verbatim", pdfPage: 39,
+    text: `Review watch handover/takeover (HOW/TOW) and on-watch/off-watch procedures during mode changes, runway changes, and active unusual events or incidents.`,
+    textType: "summary", pdfPage: 39,
     status: "not checked",
     evidenceUrl: "", evidenceNote: "",
     checkedWhere: "", checkedOn: ""
   },
   {
     id: "BLR-2022 4.1.8", report: "VT-ITD / VT-ISV", addressee: "AAI", theme: "Reporting",
-    text: `It is recommended that AAI should examine whether any punitive action is taken when an air traffic controller reports any safety occurrence. Appropriate action may be taken for promoting a "Just Culture" in which the air traffic controllers are encouraged to report their honest errors without fear of any punitive action.`,
-    textType: "verbatim", pdfPage: 39,
+    text: `Examine whether controllers face punitive action when reporting safety occurrences and promote a Just Culture encouraging honest-error reporting without fear of punishment.`,
+    textType: "summary", pdfPage: 39,
     status: "none found",
     evidenceUrl: "", evidenceNote: "",
     checkedWhere: "Web search across dgca.gov.in, pib.gov.in, and aviation news for AAI Just Culture review linked to Feb 2022 Bengaluru Airprox",
@@ -187,32 +188,32 @@ window.RECOMMENDATIONS = [
   },
   {
     id: "BLR-2022 4.1.9", report: "VT-ITD / VT-ISV", addressee: "AAI", theme: "Reporting",
-    text: `It is recommended that AAI should also conduct a campaign educating air traffic controllers not to perceive a preventive, corrective or remedial action taken after a safety occurrence as a punitive action. Sometimes, preventive, corrective or remedial actions may entail restricting, limiting or preventing the exercise of privileges of an ATC Rating which are necessary to prevent or minimize the exposure to an unmitigated safety risk.`,
-    textType: "verbatim", pdfPage: 39,
+    text: `Run a campaign educating controllers that preventive or remedial measures after an occurrence—including temporary restrictions on ATC rating privileges—are risk mitigations rather than punitive action.`,
+    textType: "summary", pdfPage: 39,
     status: "not checked",
     evidenceUrl: "", evidenceNote: "",
     checkedWhere: "", checkedOn: ""
   },
   {
     id: "BLR-2022 4.1.10", report: "VT-ITD / VT-ISV", addressee: "AAI", theme: "ATC",
-    text: `It is recommended that AAI should implement the recommendation as given in para 3.3.3 of Chapter 3 of ICAO Annex 11 (Air Traffic Services) and para 3.3.4 of DGCA CAR Section 9 Series E Part 1 on equipage of Air Traffic control units with devices that record background communication and the aural environment at air traffic controller work stations.`,
-    textType: "verbatim", pdfPage: 39,
+    text: `Equip ATC units with background communication and ambient audio recording at controller workstations in line with ICAO Annex 11 (Ch. 3, para 3.3.3) and DGCA CAR Section 9 Series E Part 1 (para 3.3.4).`,
+    textType: "summary", pdfPage: 39,
     status: "not checked",
     evidenceUrl: "", evidenceNote: "",
     checkedWhere: "", checkedOn: ""
   },
   {
     id: "BLR-2022 4.2.1", report: "VT-ITD / VT-ISV", addressee: "AAI / BIAL", theme: "Aerodrome",
-    text: `It is recommended that AAI and BIAL should carry out a post implementation review of segregated mode of operations for identification of new hazards if any, status of past hazards and also checking the effectiveness of risk mitigators which were placed after previous safety assessments. During such review, it is recommended that the air traffic controller(s) who have vast experience of operations on parallel /near parallel runway operations at any other airport in India, may be invited to participate.`,
-    textType: "verbatim", pdfPage: 40,
+    text: `Conduct a post-implementation review of segregated parallel-runway operations—inviting controllers experienced in parallel-runway operations at other Indian airports—to check new hazards, past hazards, and mitigation effectiveness.`,
+    textType: "summary", pdfPage: 40,
     status: "not checked",
     evidenceUrl: "", evidenceNote: "",
     checkedWhere: "", checkedOn: ""
   },
   {
     id: "BLR-2022 4.3.1", report: "VT-ITD / VT-ISV", addressee: "DGCA", theme: "Reporting",
-    text: `It is recommended that DGCA should formulate means to ensure that AAI does not take any punitive action when an air traffic controller reports any safety occurrence. This will help in promoting "Just Culture" in which the reporting of honest errors is encouraged without fear of any punitive action.`,
-    textType: "verbatim", pdfPage: 40,
+    text: `Establish mechanisms to ensure AAI does not take punitive action against controllers reporting safety occurrences, supporting a Just Culture for honest-error reporting.`,
+    textType: "summary", pdfPage: 40,
     status: "none found",
     evidenceUrl: "", evidenceNote: "",
     checkedWhere: "Web search across dgca.gov.in, pib.gov.in, and aviation news for DGCA non-punitive ATC reporting rule linked to Feb 2022 Airprox",
@@ -224,36 +225,36 @@ window.RECOMMENDATIONS = [
   // =========================================================================
   {
     id: "VT-SSK 12.1a", report: "VT-SSK", addressee: "DGCA", theme: "Weather",
-    text: `It is recommended that DGCA may issue necessary directions to all operators operating VFR flights to uncontrolled airfields to strictly adhere to the laid down standard operating procedures. Further, necessary directions may also be issued to all the aerodrome operators/organizations responsible for handling the aerodrome services at the uncontrolled airfields to ensure that the flying operations (including Non-scheduled/Private/Charter operations) in the airfield is allowed only when the prevailing MET conditions are within the criteria laid down in the relevant DGCA regulations.`,
-    textType: "verbatim", pdfPage: 17,
+    text: `Direct VFR operators flying to uncontrolled airfields to follow SOPs strictly, and direct airfield operators to allow flights (including non-scheduled, private, and charter) only when meteorological conditions meet DGCA criteria.`,
+    textType: "summary", pdfPage: 17,
     status: "not checked",
     evidenceUrl: "", evidenceNote: "",
     checkedWhere: "", checkedOn: ""
   },
   {
     id: "VT-SSK 12.2a", report: "VT-SSK", addressee: "DGCA", theme: "Oversight",
-    text: `It is recommended that, DGCA may issue specific directions to all the stakeholders responsible to manage and maintain the uncontrolled airfields to ensure that required safety standards are maintained at the airport for safe aircraft operations. Compliance of the same may be checked during audit/surveillance.`,
-    textType: "verbatim", pdfPage: 17,
+    text: `Direct organizations managing and maintaining uncontrolled airfields to uphold required operational safety standards, with compliance verified during audits and surveillance.`,
+    textType: "summary", pdfPage: 17,
     status: "evidence found",
     evidenceUrl: "https://infra.economictimes.indiatimes.com/news/aviation/dgca-asks-operators-of-uncontrolled-airfields-to-review-operations-conditions-rectify-deficiencies/131815739",
-    evidenceNote: "On 11 June 2026, DGCA issued an advisory directing owners and operators of uncontrolled airstrips to review operations and maintain runway, marking, and fencing standards.",
+    evidenceNote: "Related action, per a news report; it does not cite AAIB. On 11 June 2026, DGCA issued an advisory directing owners and operators of uncontrolled airstrips to review operations and maintain runway, marking, and fencing standards.",
     checkedWhere: "", checkedOn: ""
   },
   {
     id: "VT-SSK 12.2b", report: "VT-SSK", addressee: "DGCA", theme: "Aerodrome",
-    text: `It is recommended that DGCA may take necessary measures to enhance the landing aids along with basic MET facility at these airports to cater for large number of Non-Scheduled/chartered flying (including VIP flights) being carried out at these airports apart from flying training activities.`,
-    textType: "verbatim", pdfPage: 18,
+    text: `Upgrade landing aids and basic meteorological facilities at uncontrolled airports handling substantial non-scheduled, charter, and VIP traffic alongside flying training.`,
+    textType: "summary", pdfPage: 18,
     status: "not checked",
     evidenceUrl: "", evidenceNote: "",
     checkedWhere: "", checkedOn: ""
   },
   {
     id: "VT-SSK 12.2c", report: "VT-SSK", addressee: "DGCA", theme: "Aerodrome",
-    text: `It is recommended that DGCA may check the feasibility of licensing these aerodromes for conduct of safe and regulated flying operations.`,
-    textType: "verbatim", pdfPage: 18,
+    text: `Assess the feasibility of licensing these uncontrolled aerodromes to ensure safe, regulated flying operations.`,
+    textType: "summary", pdfPage: 18,
     status: "evidence found",
     evidenceUrl: "https://infra.economictimes.indiatimes.com/news/aviation/dgca-asks-operators-of-uncontrolled-airfields-to-review-operations-conditions-rectify-deficiencies/131815739",
-    evidenceNote: "The 11 June 2026 DGCA advisory directed regularly used uncontrolled airstrips to apply for an aerodrome licence.",
+    evidenceNote: "Related action, per a news report; it does not cite AAIB. The 11 June 2026 DGCA advisory asked operators of regularly used uncontrolled airstrips to obtain an aerodrome licence.",
     checkedWhere: "", checkedOn: ""
   }
 ];
