@@ -1,7 +1,10 @@
+[![OpenSafetyRec — 1,128 days later. Click to open the interactive 3-slide brief](cover.png)](https://aarushkakade.github.io/opensafetyrec/slides.html)
+
 # OpenSafetyRec
 
-**Live ledger:** https://aarushkakade.github.io/opensafetyrec/ ·
-**Interactive 3-slide brief:** https://aarushkakade.github.io/opensafetyrec/slides.html
+**Live ledger:** https://aarushkakade.github.io/opensafetyrec/  
+**Interactive 3-slide brief:** https://aarushkakade.github.io/opensafetyrec/slides.html  
+**Repository:** https://github.com/aarushkakade/opensafetyrec
 
 ## After the headlines.
 
@@ -34,7 +37,7 @@ Abroad, regulators and investigators maintain structured public trackers such as
 
 ## Local Usage
 
-Open `index.html` directly in any browser (data loads via `<script src="data/recommendations.js"></script>` with no local server needed), filter by report, addressee, theme, status, or keyword, and export filtered rows with the CSV button. A 3-slide demo deck is also included in `slides.html`.
+Open `index.html` directly in any browser (data loads via `<script src="data/recommendations.js"></script>` with no local server needed), filter by report, addressee, theme, status, or keyword, and export filtered rows with the CSV button. The 3-slide presentation is in `slides.html`.
 
 ## AI Disclosure
 
