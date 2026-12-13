@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenSafetyRec — Public Ledger of AAIB Safety Recommendations</title>
+  <style>
+    :root {
+      --paper: #f3eee3;
+      --paper-alt: #e8e0cf;
+      --ink: #171512;
+      --muted: #585146;
+      --rule: #231f1a;
+      --found: #1e5638;
+      --found-bg: #dcebe2;
+      --none: #8b2e1b;
+      --none-bg: #f1ded8;
+    }
+
+    * { box-sizing: border-box; border-radius: 0; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "IBM Plex Mono", "Courier New", ui-monospace, monospace;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 18px 16px 44px;
+    }
+
+    header {
+      border-top: 4px solid var(--rule);
+      border-bottom: 2px solid var(--rule);
+      padding: 12px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--none);
+    }
+
+    h1 {
+      margin: 3px 0 4px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 31px;
+      line-height: 1.05;
+    }
+
+    .lead {
+      margin: 0;
+      max-width: 74ch;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .meta-box {
+      border: 2px solid var(--rule);
+      background: var(--paper-alt);
+      padding: 6px 10px;
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .toolbar {
+      border: 2px solid var(--rule);
+      background: var(--paper-alt);
+      margin-top: 14px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+
+    label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    select, button {
+      width: 100%;
+      border: 2px solid var(--rule);
+      background: #faf6ee;
+      color: var(--ink);
+      padding: 7px 8px;
+      font-family: inherit;
+      font-size: 12px;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    button:hover {
+      background: var(--none);
+      border-color: var(--none);
+    }
+
+    .summary-line {
+      margin: 12px 0 8px;
+      font-size: 11.5px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .table-wrap {
+      border: 2px solid var(--rule);
+      overflow-x: auto;
+      background: #faf6ee;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    th, td {
+      border: 1px solid var(--rule);
+      padding: 8px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge {
+      display: inline-block;
+      border: 1px solid var(--rule);
+      padding: 2px 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .badge.found { background: var(--found-bg); color: var(--found); border-color: var(--found); }
+    .badge.none { background: var(--none-bg); color: var(--none); border-color: var(--none); }
+
+    .small {
+      display: block;
+      margin-top: 4px;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    a { color: var(--ink); font-weight: 700; }
+
+    .caveat {
+      margin-top: 16px;
+      border: 2px solid var(--rule);
+      background: var(--paper-alt);
+      padding: 12px 14px;
+      font-size: 12px;
+    }
+
+    .caveat h2 {
+      margin: 0 0 6px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      text-transform: uppercase;
+    }
+
+    .caveat ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="kicker">Blind Spot 2026 // Key Phrase: "After the headlines."</div>
+        <h1>OpenSafetyRec</h1>
+        <p class="lead">
+          After a crash leaves the news, official safety fixes can arrive years later inside separate PDFs.
+          This ledger records what AAIB asked, who must act, source PDF and page, and what public evidence of follow-up was found.
+        </p>
+      </div>
+      <div class="meta-box" id="checkedStamp">Last Checked: —</div>
+    </header>
+
+    <section class="toolbar" aria-label="Ledger filters">
+      <div>
+        <label for="fAddressee">Addressee</label>
+        <select id="fAddressee"><option value="">All addressees</option></select>
+      </div>
+      <div>
+        <label for="fTheme">Theme</label>
+        <select id="fTheme"><option value="">All themes</option></select>
+      </div>
+      <div>
+        <label for="fStatus">Public Follow-Up</label>
+        <select id="fStatus">
+          <option value="">All statuses</option>
+          <option value="evidence found">evidence found</option>
+          <option value="none found">none found</option>
+        </select>
+      </div>
+      <div>
+        <label for="btnCsv">Export Filtered Ledger</label>
+        <button id="btnCsv" type="button">Download CSV</button>
+      </div>
+    </section>
+
+    <div class="summary-line">
+      <span id="countText">0 rows shown</span>
+      <span>Statuses report public search findings only, not internal closure status.</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID / Report</th>
+            <th>Addressee / Theme</th>
+            <th>Recommendation Text</th>
+            <th>Dates &amp; Source</th>
+            <th>Public Follow-Up Status</th>
+          </tr>
+        </thead>
+        <tbody id="ledgerBody"></tbody>
+      </table>
+    </div>
+
+    <section class="caveat">
+      <h2>What this ledger can't tell you</h2>
+      <ul>
+        <li><strong>"None found" does not mean unclosed or ignored.</strong> Regulators and operators routinely correspond internally without publishing per-recommendation closure notices.</li>
+        <li><strong>No causal claims across accidents.</strong> Listing earlier VSR Ventures recommendations alongside the January 2026 Baramati preliminary report does not establish that earlier actions would have prevented a later accident.</li>
+        <li><strong>Manual scope.</strong> Rows are curated directly from official PDFs (no automated PDF scraping or LLM extraction); verify exact wording against the linked source page.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script src="data/recommendations.js"></script>
+  <script>
+    const rows = Array.isArray(window.RECOMMENDATIONS) ? window.RECOMMENDATIONS : [];
+    const meta = window.LEDGER_META || {};
+    document.getElementById("checkedStamp").textContent = `Last Checked: ${meta.last_checked || "—"}`;
+
+    function fillSelect(id, values) {
+      const el = document.getElementById(id);
+      [...new Set(values)].sort().forEach((v) => {
+        const opt = document.createElement("option");
+        opt.value = v;
+        opt.textContent = v;
+        el.appendChild(opt);
+      });
+    }
+
+    fillSelect("fAddressee", rows.map((r) => r.addressee));
+    fillSelect("fTheme", rows.map((r) => r.theme));
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function filteredRows() {
+      const a = document.getElementById("fAddressee").value;
+      const t = document.getElementById("fTheme").value;
+      const s = document.getElementById("fStatus").value;
+      return rows.filter((r) =>
+        (!a || r.addressee === a) &&
+        (!t || r.theme === t) &&
+        (!s || r.followup_status === s)
+      );
+    }
+
+    function render() {
+      const list = filteredRows();
+      const foundCount = list.filter((r) => r.followup_status === "evidence found").length;
+      document.getElementById("countText").textContent =
+        `${list.length} of ${rows.length} rows shown | evidence found: ${foundCount} | none found: ${list.length - foundCount}`;
+
+      const body = document.getElementById("ledgerBody");
+      if (!list.length) {
+        body.innerHTML = `<tr><td colspan="5">No rows match the active filters.</td></tr>`;
+        return;
+      }
+
+      body.innerHTML = list.map((r) => {
+        const isFound = r.followup_status === "evidence found";
+        const followupHtml = isFound && r.followup_evidence
+          ? `<span class="badge found">evidence found</span><span class="small"><a href="${esc(r.followup_evidence)}" target="_blank" rel="noopener">View public record</a> — ${esc(r.followup_checked)}</span>`
+          : `<span class="badge none">none found</span><span class="small">${esc(r.followup_checked)}</span>`;
+
+        return `
+          <tr>
+            <td>
+              <strong>${esc(r.id)}</strong>
+              <span class="small">${esc(r.report_code)}</span>
+              <span class="small">${esc(r.report_type)}</span>
+            </td>
+            <td>
+              <strong>${esc(r.addressee)}</strong>
+              <span class="small">${esc(r.theme)}</span>
+            </td>
+            <td>
+              ${esc(r.text)}
+              <span class="small">Wording: ${esc(r.text_status)}</span>
+            </td>
+            <td>
+              Event: ${esc(r.event_date)}<br />
+              Report: ${esc(r.report_date)}
+              <span class="small"><a href="${esc(r.source_pdf_url)}" target="_blank" rel="noopener">${esc(r.source_pdf_label)}</a> (p. ${esc(r.pdf_page)})</span>
+            </td>
+            <td>${followupHtml}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function downloadCsv() {
+      const cols = [
+        "id", "report_code", "report_type", "event_date", "report_date",
+        "addressee", "theme", "text_status", "text",
+        "source_pdf_label", "source_pdf_url", "pdf_page",
+        "followup_status", "followup_evidence", "followup_checked"
+      ];
+      const csvCell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const lines = [
+        cols.join(","),
+        ...filteredRows().map((r) => cols.map((c) => csvCell(r[c])).join(","))
+      ];
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "opensafetyrec-ledger.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    ["fAddressee", "fTheme", "fStatus"].forEach((id) =>
+      document.getElementById(id).addEventListener("change", render)
+    );
+    document.getElementById("btnCsv").addEventListener("click", downloadCsv);
+    render();
+  </script>
+</body>
+</html>
