@@ -34,17 +34,19 @@ window.RECOMMENDATIONS = [
     id: "VT-DBL 4.1", report: "VT-DBL", addressee: "DGCA", theme: "Training",
     text: `DGCA may re-look into the training requirements for re-current training as per the Performa for IR/PPC/skill check and consider amending the item 3.8.1 to include stall recovery in landing configuration also i.e. the pilots during each simulator training shall undergo training exercise of "recovery from a full stall, or after activation of the stall warning device in climb, cruise, approach and landing configurations."`,
     textType: "verbatim", pdfPage: 45,
-    status: "not checked",
+    status: "none found",
     evidenceUrl: "", evidenceNote: "",
-    checkedWhere: "", checkedOn: ""
+    checkedWhere: "Web search across dgca.gov.in, pib.gov.in, and aviation news for VT-DBL item 3.8.1 / stall recovery amendment",
+    checkedOn: "2026-12-13"
   },
   {
     id: "VT-DBL 4.2", report: "VT-DBL", addressee: "DGCA", theme: "Oversight",
     text: `DGCA may carry out one time check of all the training records of fixed wing pilots specially for Non-Scheduled/General Aviation organizations to verify whether all mandatory exercises are carried out during each simulator training.`,
     textType: "verbatim", pdfPage: 45,
-    status: "not checked",
+    status: "none found",
     evidenceUrl: "", evidenceNote: "",
-    checkedWhere: "", checkedOn: ""
+    checkedWhere: "Web search across dgca.gov.in, pib.gov.in, and aviation news for VT-DBL NSOP pilot training record check",
+    checkedOn: "2026-12-13"
   },
   {
     id: "VT-DBL 4.3", report: "VT-DBL", addressee: "DGCA", theme: "Training",
@@ -58,9 +60,10 @@ window.RECOMMENDATIONS = [
     id: "VT-DBL 4.4", report: "VT-DBL", addressee: "DGCA", theme: "Procedures",
     text: `DGCA may issue specific direction to all NSOP/General Aviation (GA) operators to strictly adhere to the laid down procedures wherein the pilots are sensitized to carry out a go-around during any time of the approach if it is not stabilized.`,
     textType: "verbatim", pdfPage: 45,
-    status: "not checked",
+    status: "none found",
     evidenceUrl: "", evidenceNote: "",
-    checkedWhere: "", checkedOn: ""
+    checkedWhere: "Web search across dgca.gov.in, pib.gov.in, and aviation news for VT-DBL NSOP stabilized approach directive",
+    checkedOn: "2026-12-13"
   },
   {
     id: "VT-DBL 4.5", report: "VT-DBL", addressee: "DGCA", theme: "Oversight",
@@ -82,9 +85,10 @@ window.RECOMMENDATIONS = [
     id: "VT-DBL 4.7", report: "VT-DBL", addressee: "VSR Ventures", theme: "Procedures",
     text: `M/s VSR Ventures may sensitize their pilots to ensure that cockpit crew carry out proper challenge-and-response checklists by verifying the settings and ensuring all systems are properly configured for safe operations as per the SOP.`,
     textType: "verbatim", pdfPage: 45,
-    status: "not checked",
+    status: "none found",
     evidenceUrl: "", evidenceNote: "",
-    checkedWhere: "", checkedOn: ""
+    checkedWhere: "Web search for public VSR Ventures checklist compliance notice linked to VT-DBL",
+    checkedOn: "2026-12-13"
   },
   {
     id: "VT-DBL 4.8", report: "VT-DBL", addressee: "VSR Ventures", theme: "Maintenance",
@@ -126,17 +130,19 @@ window.RECOMMENDATIONS = [
     id: "BLR-2022 4.1.2", report: "VT-ITD / VT-ISV", addressee: "AAI", theme: "ATC",
     text: `It is recommended that AAI should review the design of SIDs for different runways at KIA Bengaluru and design SIDs which may be suitable for independent instrument departures on parallel instrument runways.`,
     textType: "verbatim", pdfPage: 39,
-    status: "not checked",
+    status: "none found",
     evidenceUrl: "", evidenceNote: "",
-    checkedWhere: "", checkedOn: ""
+    checkedWhere: "Web search across dgca.gov.in, pib.gov.in, and aviation news for KIA Bengaluru parallel-runway SID redesign linked to 2022 Airprox",
+    checkedOn: "2026-12-13"
   },
   {
     id: "BLR-2022 4.1.3", report: "VT-ITD / VT-ISV", addressee: "AAI", theme: "ATC",
     text: `It is recommended that AAI should review the airspace in which STCA have been inhibited and take appropriate action.`,
     textType: "verbatim", pdfPage: 39,
-    status: "not checked",
+    status: "none found",
     evidenceUrl: "", evidenceNote: "",
-    checkedWhere: "", checkedOn: ""
+    checkedWhere: "Web search across dgca.gov.in, pib.gov.in, and aviation news for Bengaluru STCA inhibited zone review",
+    checkedOn: "2026-12-13"
   },
   {
     id: "BLR-2022 4.1.4", report: "VT-ITD / VT-ISV", addressee: "AAI", theme: "Procedures",
@@ -174,9 +180,10 @@ window.RECOMMENDATIONS = [
     id: "BLR-2022 4.1.8", report: "VT-ITD / VT-ISV", addressee: "AAI", theme: "Reporting",
     text: `It is recommended that AAI should examine whether any punitive action is taken when an air traffic controller reports any safety occurrence. Appropriate action may be taken for promoting a "Just Culture" in which the air traffic controllers are encouraged to report their honest errors without fear of any punitive action.`,
     textType: "verbatim", pdfPage: 39,
-    status: "not checked",
+    status: "none found",
     evidenceUrl: "", evidenceNote: "",
-    checkedWhere: "", checkedOn: ""
+    checkedWhere: "Web search across dgca.gov.in, pib.gov.in, and aviation news for AAI Just Culture review linked to Feb 2022 Bengaluru Airprox",
+    checkedOn: "2026-12-13"
   },
   {
     id: "BLR-2022 4.1.9", report: "VT-ITD / VT-ISV", addressee: "AAI", theme: "Reporting",
@@ -206,9 +213,10 @@ window.RECOMMENDATIONS = [
     id: "BLR-2022 4.3.1", report: "VT-ITD / VT-ISV", addressee: "DGCA", theme: "Reporting",
     text: `It is recommended that DGCA should formulate means to ensure that AAI does not take any punitive action when an air traffic controller reports any safety occurrence. This will help in promoting "Just Culture" in which the reporting of honest errors is encouraged without fear of any punitive action.`,
     textType: "verbatim", pdfPage: 40,
-    status: "not checked",
+    status: "none found",
     evidenceUrl: "", evidenceNote: "",
-    checkedWhere: "", checkedOn: ""
+    checkedWhere: "Web search across dgca.gov.in, pib.gov.in, and aviation news for DGCA non-punitive ATC reporting rule linked to Feb 2022 Airprox",
+    checkedOn: "2026-12-13"
   },
 
   // =========================================================================
@@ -226,8 +234,9 @@ window.RECOMMENDATIONS = [
     id: "VT-SSK 12.2a", report: "VT-SSK", addressee: "DGCA", theme: "Oversight",
     text: `It is recommended that, DGCA may issue specific directions to all the stakeholders responsible to manage and maintain the uncontrolled airfields to ensure that required safety standards are maintained at the airport for safe aircraft operations. Compliance of the same may be checked during audit/surveillance.`,
     textType: "verbatim", pdfPage: 17,
-    status: "not checked",
-    evidenceUrl: "", evidenceNote: "",
+    status: "evidence found",
+    evidenceUrl: "https://infra.economictimes.indiatimes.com/news/aviation/dgca-asks-operators-of-uncontrolled-airfields-to-review-operations-conditions-rectify-deficiencies/131815739",
+    evidenceNote: "On 11 June 2026, DGCA issued an advisory directing owners and operators of uncontrolled airstrips to review operations and maintain runway, marking, and fencing standards.",
     checkedWhere: "", checkedOn: ""
   },
   {
@@ -242,8 +251,9 @@ window.RECOMMENDATIONS = [
     id: "VT-SSK 12.2c", report: "VT-SSK", addressee: "DGCA", theme: "Aerodrome",
     text: `It is recommended that DGCA may check the feasibility of licensing these aerodromes for conduct of safe and regulated flying operations.`,
     textType: "verbatim", pdfPage: 18,
-    status: "not checked",
-    evidenceUrl: "", evidenceNote: "",
+    status: "evidence found",
+    evidenceUrl: "https://infra.economictimes.indiatimes.com/news/aviation/dgca-asks-operators-of-uncontrolled-airfields-to-review-operations-conditions-rectify-deficiencies/131815739",
+    evidenceNote: "The 11 June 2026 DGCA advisory directed regularly used uncontrolled airstrips to apply for an aerodrome licence.",
     checkedWhere: "", checkedOn: ""
   }
 ];
